@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ZBrowser Community</title>
+    <meta
+      name="description"
+      content="ZBrowser Community — концепт браузера с собственным логотипом, вкладками, историей и стартовой страницей."
+    />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="window-bar">
+        <div class="brand-block">
+          <img src="assets/zbrowser-logo.svg" alt="Логотип ZBrowser" class="brand-logo" />
+          <div>
+            <p class="eyebrow">ZakharX Community</p>
+            <h1>ZBrowser</h1>
+          </div>
+        </div>
+
+        <div class="window-actions" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </header>
+
+      <main class="browser-layout">
+        <aside class="sidebar glass-panel">
+          <section>
+            <h2>Навигация</h2>
+            <button class="nav-link active" data-page="home">Главная</button>
+            <button class="nav-link" data-page="discover">Открыть сайты</button>
+            <button class="nav-link" data-page="history">История</button>
+            <button class="nav-link" data-page="about">О браузере</button>
+          </section>
+
+          <section>
+            <h2>Избранное</h2>
+            <div id="bookmarkList" class="bookmark-list"></div>
+          </section>
+
+          <section class="sidebar-card promo-card">
+            <p class="eyebrow">Новый бренд</p>
+            <h3>Свежий логотип</h3>
+            <p>
+              Логотип сочетает букву Z, орбиту вкладки и градиент скорости, чтобы визуально подчеркнуть
+              современный браузерный продукт.
+            </p>
+          </section>
+        </aside>
+
+        <section class="workspace">
+          <div class="tabs glass-panel" id="tabs"></div>
+
+          <div class="toolbar glass-panel">
+            <div class="toolbar-actions">
+              <button id="backButton" title="Назад">←</button>
+              <button id="forwardButton" title="Вперёд">→</button>
+              <button id="refreshButton" title="Обновить">↻</button>
+            </div>
+
+            <form id="addressForm" class="address-bar" autocomplete="off">
+              <label class="sr-only" for="addressInput">Адресная строка</label>
+              <input
+                id="addressInput"
+                type="text"
+                placeholder="Введите запрос: community, docs, design..."
+              />
+              <button type="submit">Перейти</button>
+            </form>
+          </div>
+
+          <article class="content-panel glass-panel" id="contentPanel"></article>
+        </section>
+      </main>
+    </div>
+
+    <template id="homeTemplate">
+      <section class="hero-section">
+        <div>
+          <p class="eyebrow">Community Browser Concept</p>
+          <h2>Браузер для сообщества, собранный с нуля.</h2>
+          <p class="hero-copy">
+            ZBrowser — это концепт современного браузера: вкладки, адресная строка, история переходов,
+            избранное и стартовая страница с быстрым доступом к важным разделам.
+          </p>
+          <div class="hero-actions">
+            <button class="primary-action" data-open-page="discover">Открыть каталог</button>
+            <button class="secondary-action" data-open-page="about">Посмотреть фичи</button>
+          </div>
+        </div>
+        <div class="hero-preview">
+          <div class="preview-card">
+            <span class="badge">v1 Concept</span>
+            <h3>Быстрый старт</h3>
+            <ul>
+              <li>3 демо-вкладки</li>
+              <li>История навигации</li>
+              <li>Кастомный бренд и favicon</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="quick-grid" id="quickLinks"></section>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
