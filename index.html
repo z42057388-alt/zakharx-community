@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ZBrowser — Real Browser Feel</title>
+    <meta
+      name="description"
+      content="ZBrowser — красивый и удобный концепт браузера с реалистичным интерфейсом: вкладки, bookmarks bar, downloads, history, settings и command palette."
+    />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <div class="browser-window">
+        <header class="titlebar">
+          <div class="titlebar-left">
+            <div class="window-dots" aria-hidden="true">
+              <span class="dot close"></span>
+              <span class="dot minimize"></span>
+              <span class="dot maximize"></span>
+            </div>
+            <div class="brand-pill">
+              <img src="assets/zbrowser-logo.svg" alt="Логотип ZBrowser" class="brand-logo" />
+              <div>
+                <p class="eyebrow">ZakharX Community</p>
+                <strong>ZBrowser</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="titlebar-center">
+            <div class="tab-strip" id="tabStrip" aria-label="Вкладки"></div>
+            <button class="icon-button add-tab-button" id="addTabButton" title="Новая вкладка">＋</button>
+          </div>
+
+          <div class="titlebar-right">
+            <button class="icon-button" id="toggleFocusButton" title="Focus mode">◐</button>
+            <button class="icon-button" id="togglePaletteButton" title="Command palette">⌘</button>
+            <button class="profile-chip" type="button">
+              <span>Z</span>
+              <span>Profile</span>
+            </button>
+          </div>
+        </header>
+
+        <section class="toolbar">
+          <div class="nav-buttons">
+            <button class="icon-button" id="backButton" title="Назад">←</button>
+            <button class="icon-button" id="forwardButton" title="Вперёд">→</button>
+            <button class="icon-button" id="refreshButton" title="Обновить">↻</button>
+            <button class="icon-button" id="homeButton" title="Домой">⌂</button>
+          </div>
+
+          <form id="addressForm" class="address-bar" autocomplete="off">
+            <span class="address-security">🔒</span>
+            <label class="sr-only" for="addressInput">Адресная строка</label>
+            <input
+              id="addressInput"
+              type="text"
+              placeholder="Искать в ZBrowser или ввести адрес"
+              spellcheck="false"
+            />
+            <button class="go-button" type="submit">Открыть</button>
+          </form>
+
+          <div class="toolbar-actions">
+            <button class="icon-button" id="toggleRightPanelButton" title="Правая панель">☰</button>
+            <button class="icon-button" id="openDownloadsButton" title="Загрузки">⇩</button>
+            <button class="icon-button" id="openSettingsButton" title="Настройки">⚙</button>
+          </div>
+        </section>
+
+        <section class="bookmarks-bar" id="bookmarksBar"></section>
+
+        <div class="browser-body">
+          <aside class="left-rail" aria-label="Разделы">
+            <button class="rail-button active" data-page="newtab">
+              <span>✦</span>
+              <span>Новая вкладка</span>
+            </button>
+            <button class="rail-button" data-page="workspace">
+              <span>▣</span>
+              <span>Workspace</span>
+            </button>
+            <button class="rail-button" data-page="media">
+              <span>▶</span>
+              <span>Media</span>
+            </button>
+            <button class="rail-button" data-page="history">
+              <span>🕘</span>
+              <span>History</span>
+            </button>
+            <button class="rail-button" data-page="downloads">
+              <span>⇩</span>
+              <span>Downloads</span>
+            </button>
+            <button class="rail-button" data-page="settings">
+              <span>⚙</span>
+              <span>Settings</span>
+            </button>
+          </aside>
+
+          <main class="content-area">
+            <section class="viewport-card">
+              <div class="viewport-topline">
+                <div>
+                  <p class="eyebrow">Active session</p>
+                  <h1 id="pageTitle">Новая вкладка</h1>
+                </div>
+                <div class="page-badges" id="pageBadges"></div>
+              </div>
+              <div id="contentPanel" class="content-panel"></div>
+            </section>
+          </main>
+
+          <aside class="right-panel" id="rightPanel">
+            <div class="panel-card">
+              <p class="eyebrow">Workspace</p>
+              <h2>Сейчас в сессии</h2>
+              <div id="sessionList" class="mini-list"></div>
+            </div>
+
+            <div class="panel-card">
+              <p class="eyebrow">Activity</p>
+              <h2>Последние действия</h2>
+              <div id="activityList" class="mini-list"></div>
+            </div>
+
+            <div class="panel-card ambient-card">
+              <p class="eyebrow">Brand note</p>
+              <h2>Браузер как продукт</h2>
+              <p>
+                ZBrowser теперь выглядит как полноценный современный браузер: с настоящей chrome-зоной,
+                bookmarks bar, рабочими вкладками и быстрыми панелями для history/downloads/settings.
+              </p>
+            </div>
+          </aside>
+        </div>
+
+        <footer class="statusbar">
+          <div class="status-item">
+            <span class="status-dot"></span>
+            <span>Secure session</span>
+          </div>
+          <div class="status-item" id="statusText">Ready</div>
+        </footer>
+      </div>
+    </div>
+
+    <div class="palette-backdrop hidden" id="paletteBackdrop"></div>
+    <section class="command-palette hidden" id="commandPalette" aria-label="Command palette">
+      <div class="palette-header">
+        <strong>Быстрые команды</strong>
+        <span>Esc для закрытия</span>
+      </div>
+      <div class="palette-list" id="paletteList"></div>
+    </section>
+
+    <script src="script.js"></script>
+  </body>
+</html>
